@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <title>Aha Hosting | Sua ideia. Seu servidor.</title>
+  <meta name="description" content="Hospedagem de bots Discord e sites com gerenciamento simples e moderno.">
+  <style>
+    :root{--bg:#080d19;--panel:#101a2c;--panel2:#142139;--line:#24334d;--text:#f4f7ff;--muted:#9aa9c2;--blue:#3984ff;--cyan:#50d6ef;--green:#39d69a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1140px,calc(100% - 40px));margin:auto}
+    .topline{height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan),#9b7cff)}
+    header{position:sticky;top:0;z-index:20;background:#080d19eF;backdrop-filter:blur(16px);border-bottom:1px solid #1d2a40}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.7px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(140deg,#3984ff,#45c9ed);display:grid;place-items:center;color:white;box-shadow:0 8px 28px #3984ff40}
+    .brand small{display:block;color:#8fa2c1;font-size:10px;letter-spacing:2px;font-weight:700;margin-top:-4px}
+    .links{display:flex;gap:28px;color:#aab8ce;font-size:14px}.links a:hover{color:white}
+    .actions{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);background:#111c30;color:white;padding:11px 17px;border-radius:10px;font-weight:700;font-size:14px;transition:.2s}
+    .btn:hover{transform:translateY(-2px);border-color:#5276aa}.btn.primary{background:linear-gradient(135deg,#347cff,#2863db);border:0;box-shadow:0 10px 30px #2863db35}.btn.primary:hover{filter:brightness(1.12)}
+    .menu{display:none;background:none;color:white;border:0;font-size:25px}
+    .hero{padding:100px 0 80px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:620px;height:620px;right:-150px;top:-250px;background:radial-gradient(circle,#246bdf2c,transparent 68%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:60px;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #28528a;background:#10213a;color:#8dc4ff;padding:7px 12px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1.3px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.06;letter-spacing:-2.8px;margin:23px 0 18px}h1 span{background:linear-gradient(90deg,#62a5ff,#5ce0ed);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:17px;color:var(--muted);max-width:560px}.hero-buttons{display:flex;gap:12px;margin:29px 0 22px;flex-wrap:wrap}.note{font-size:12px;color:#71829e}
+    .terminal{background:linear-gradient(145deg,#111d31,#0c1423);border:1px solid #2a3c59;border-radius:18px;box-shadow:0 30px 90px #0008;overflow:hidden;transform:perspective(1000px) rotateY(-5deg) rotateX(2deg)}
+    .term-head{height:48px;border-bottom:1px solid #25344c;display:flex;align-items:center;padding:0 17px;gap:7px;color:#91a2bc;font-size:12px}.ball{width:8px;height:8px;border-radius:50%;background:#52617a}.term-title{margin-left:auto}
+    .term-body{padding:22px}.server-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.server-name{font-weight:750}.status{font-size:10px;color:#5ce1a9;background:#12372f;padding:5px 9px;border-radius:20px}
+    .metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.metric{background:#15243b;border:1px solid #263b5b;padding:15px;border-radius:12px}.metric label{display:block;color:#91a2bc;font-size:11px}.metric strong{font-size:23px}.metric small{color:#7386a4;font-size:11px}
+    .bar{height:5px;background:#293c59;border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:42%;background:linear-gradient(90deg,#3984ff,#50d6ef);border-radius:9px}
+    .terminal-code{margin-top:13px;background:#080f1d;border:1px solid #20304a;border-radius:10px;padding:13px;color:#9db2d2;font:12px/1.8 ui-monospace,monospace}.terminal-code b{color:#5ee1ad}
+    section{padding:82px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 42px}.kicker{color:#67a8ff;text-transform:uppercase;font-size:11px;font-weight:850;letter-spacing:2px}.section-head h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.4px;margin:10px 0}.section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(150deg,#111d31,#0d1524);border:1px solid #243550;border-radius:16px;padding:25px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#426aa2}
+    .icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#18345b;color:#7db8ff;font-size:22px;margin-bottom:17px}.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);font-size:14px;margin:0}.features{list-style:none;padding:0;margin:20px 0 0;color:#b9c6d9;font-size:13px}.features li{padding:7px 0;border-top:1px solid #20304a}.features li:before{content:"✓";color:var(--green);margin-right:9px;font-weight:900}
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.price-card{position:relative}.price-card.featured{border-color:#397ee7;box-shadow:0 0 0 1px #397ee733,0 22px 60px #1c5bc31c}.tag{position:absolute;top:15px;right:15px;background:#1b4b91;color:#b9d8ff;font-size:10px;padding:5px 9px;border-radius:20px;font-weight:800}.price{font-size:34px;font-weight:850;letter-spacing:-1px;margin:14px 0 2px}.price small{font-size:12px;color:#91a2bc;font-weight:500;letter-spacing:0}.price-desc{font-size:12px;color:#91a2bc}
+    .price-card .btn{width:100%;margin-top:22px}.free-label{color:#5ce1ad}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}.step{border-left:1px solid #2b4264;padding:4px 0 4px 22px}.step:before{counter-increment:step;content:"0" counter(step);color:#66a9ff;font-size:12px;font-weight:900;letter-spacing:1px}.step h3{margin:8px 0 5px}.step p{color:var(--muted);font-size:14px;margin:0}
+    .cta{background:radial-gradient(ellipse at 50% 0%,#1c4c8a55,transparent 65%),#101a2c;border:1px solid #29466c;border-radius:20px;padding:48px;text-align:center}.cta h2{font-size:clamp(27px,4vw,39px);margin:0 0 10px}.cta p{color:var(--muted);margin:0 auto 22px;max-width:560px}
+    .faq{max-width:780px;margin:auto}.faq details{background:#101a2c;border:1px solid #243550;border-radius:12px;padding:17px 20px;margin:10px 0}.faq summary{cursor:pointer;font-weight:700}.faq details p{color:var(--muted);font-size:14px;margin:12px 0 0}
+    footer{border-top:1px solid #1e2b40;padding:35px 0;color:#8192ad;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{color:#eaf1ff}
+    .modal{position:fixed;inset:0;z-index:50;background:#020611d9;display:none;place-items:center;padding:20px}.modal.open{display:grid}.modal-box{width:min(420px,100%);background:#111d31;border:1px solid #344b70;border-radius:17px;padding:25px;box-shadow:0 30px 100px #000b}.modal-box h3{margin:0 0 5px}.modal-box p{color:var(--muted);font-size:13px;margin:0 0 18px}.field{display:block;width:100%;padding:12px 13px;margin:10px 0;background:#091222;border:1px solid #2a3d5b;border-radius:9px;color:white;outline:none}.field:focus{border-color:#4b91ff}.modal-close{float:right;background:none;border:0;color:#9aabc4;font-size:22px}.modal-box .btn{width:100%;margin-top:8px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#14243a;border:1px solid #3b5d88;color:#eaf3ff;padding:12px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:70}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:45px}.terminal{transform:none;max-width:600px}.cards,.pricing{grid-template-columns:1fr 1fr}.links{gap:15px}}
+    @media(max-width:620px){.wrap{width:min(100% - 30px,1140px)}.nav{height:66px}.links{display:none;position:absolute;top:66px;left:0;right:0;background:#0b1322;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column}.links.show{display:flex}.actions .login{display:none}.menu{display:block}.hero{padding:70px 0 55px}h1{letter-spacing:-1.8px}.cards,.pricing,.steps{grid-template-columns:1fr}section{padding:62px 0}.cta{padding:32px 20px}.foot{align-items:flex-start;flex-direction:column}.metric strong{font-size:20px}}
+  </style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio"><span class="logo">A</span><span>AHA HOSTING<small>GAME & WEB HOSTING</small></span></a>
+    <nav class="links" id="navLinks"><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#como-funciona">Como funciona</a><a href="#faq">Dúvidas</a></nav>
+    <div class="actions"><button class="btn login" data-modal="login">Entrar</button><button class="btn primary" data-modal="register">Criar conta</button><button class="menu" id="menuBtn" aria-label="Abrir menu">☰</button></div>
+  </div>
+</header>
+<main>
+  <div class="hero" id="inicio"><div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> INFRAESTRUTURA PARA SUAS IDEIAS</div>
+      <h1>Sua ideia.<br><span>Seu servidor.</span><br>Seu mundo.</h1>
+      <p class="lead">Hospede bots de Discord e sites em um só lugar. Tenha controle dos seus projetos com uma experiência simples, moderna e feita para crescer.</p>
+      <div class="hero-buttons"><a class="btn primary" href="#planos">Começar agora ↗</a><a class="btn" href="#recursos">Conhecer recursos</a></div>
+      <div class="note">Painel intuitivo • Bots e sites • Gerenciamento centralizado</div>
+    </div>
+    <div class="terminal" aria-label="Demonstração visual de painel de servidor">
+      <div class="term-head"><span class="ball"></span><span class="ball"></span><span class="ball"></span><span class="term-title">aha-panel / overview</span></div>
+      <div class="term-body">
+        <div class="server-row"><div><div class="server-name">Meu servidor</div><small style="color:#91a2bc">Visão geral do projeto</small></div><span class="status">● DEMO ONLINE</span></div>
+        <div class="metric-grid">
+          <div class="metric"><label>CPU</label><strong>24%</strong><div class="bar"><i style="width:24%"></i></div></div>
+          <div class="metric"><label>MEMÓRIA</label><strong>512 MB</strong><small> de demonstração</small><div class="bar"><i style="width:48%"></i></div></div>
+          <div class="metric"><label>ARMAZENAMENTO</label><strong>1.2 GB</strong><small> de demonstração</small><div class="bar"><i style="width:35%"></i></div></div>
+          <div class="metric"><label>STATUS</label><strong style="color:#5ce1ad">Pronto</strong><small> interface ilustrativa</small></div>
+        </div>
+        <div class="terminal-code"><span style="color:#6482aa">$</span> aha server status<br><b>✓</b> Interface carregada com sucesso<br><span style="color:#6482aa">$</span> _</div>
+      </div>
+    </div>
+  </div></div>
+
+  <section id="recursos"><div class="wrap">
+    <div class="section-head"><div class="kicker">Tudo em um só painel</div><h2>O que você precisa para colocar projetos no ar</h2><p>Uma base para administrar seus projetos sem ficar pulando entre várias ferramentas.</p></div>
+    <div class="cards">
+      <article class="card"><div class="icon">🤖</div><h3>Hospedagem de bots</h3><p>Prepare o espaço para seus bots de Discord e organize seus projetos.</p><ul class="features"><li>Suporte planejado a Node.js</li><li>Suporte planejado a Python</li><li>Console e registros de execução</li><li>Controles de iniciar e parar</li></ul></article>
+      <article class="card"><div class="icon">🌐</div><h3>Hospedagem de sites</h3><p>Publique páginas e projetos web em uma estrutura centralizada.</p><ul class="features"><li>HTML, CSS e JavaScript</li><li>Gerenciador de arquivos</li><li>Domínio personalizado (quando configurado)</li><li>Publicação de projetos</li></ul></article>
+      <article class="card"><div class="icon">🛡️</div><h3>Painel de controle</h3><p>Tenha uma visão organizada dos recursos e dos seus serviços.</p><ul class="features"><li>Área do usuário</li><li>Visão geral dos serviços</li><li>Área administrativa planejada</li><li>Interface adaptada para celular</li></ul></article>
+    </div>
+  </div></section>
+
+  <section id="planos" style="background:#0b1220"><div class="wrap">
+    <div class="section-head"><div class="kicker">Planos</div><h2>Comece no seu ritmo</h2><p>Valores demonstrativos. Os planos só poderão ser contratados quando a infraestrutura e o sistema de pagamentos estiverem configurados.</p></div>
+    <div class="pricing">
+      <article class="card price-card"><h3>Starter</h3><div class="price free-label">Grátis</div><div class="price-desc">Para conhecer a plataforma</div><ul class="features"><li>Área de usuário</li><li>Projetos de demonstração</li><li>Recursos limitados</li></ul><button class="btn" data-modal="register">Começar grátis</button></article>
+      <article class="card price-card featured"><span class="tag">POPULAR</span><h3>Pro</h3><div class="price">R$  — <small>/ mês</small></div><div class="price-desc">Preço a definir</div><ul class="features"><li>Mais recursos de servidor</li><li>Mais espaço para projetos</li><li>Gerenciamento avançado</li></ul><button class="btn primary" data-toast="Os planos pagos ainda não estão disponíveis.">Em breve</button></article>
+      <article class="card price-card"><h3>Business</h3><div class="price">R$  — <small>/ mês</small></div><div class="price-desc">Preço a definir</div><ul class="features"><li>Recursos ampliados</li><li>Projetos adicionais</li><li>Suporte prioritário planejado</li></ul><button class="btn" data-toast="Os planos pagos ainda não estão disponíveis.">Em breve</button></article>
+    </div>
+  </div></section>
+
+  <section id="como-funciona"><div class="wrap">
+    <div class="section-head"><div class="kicker">Simples e direto</div><h2>Como vai funcionar</h2><p>O caminho do cadastro até seu projeto publicado.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Crie sua conta</h3><p>Entre no painel e configure seu perfil.</p></div>
+      <div class="step"><h3>Adicione um projeto</h3><p>Escolha entre bot Discord ou site e envie seus arquivos.</p></div>
+      <div class="step"><h3>Gerencie tudo</h3><p>Acompanhe o serviço pelo painel quando a infraestrutura estiver conectada.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap"><div class="cta"><div class="kicker">AHA HOSTING</div><h2>Seu próximo projeto começa aqui.</h2><p>Uma plataforma, vários projetos e um painel para manter tudo organizado.</p><button class="btn primary" data-modal="register">Criar minha conta ↗</button></div></div></section>
+
+  <section id="faq" style="padding-top:20px"><div class="wrap">
+    <div class="section-head"><div class="kicker">FAQ</div><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>A Aha Hosting já hospeda bots 24 horas?</summary><p>Ainda não. Este arquivo entrega o site institucional e suas interações visuais. Para executar bots continuamente, é necessário configurar um backend e servidores de execução.</p></details>
+      <details><summary>Posso hospedar sites HTML?</summary><p>A plataforma foi planejada para isso. A publicação real depende da configuração do armazenamento, servidor web e domínio.</p></details>
+      <details><summary>É grátis?</summary><p>O desenvolvimento e os testes locais podem começar gratuitamente. Serviços gratuitos de terceiros podem ter limites, suspensão por inatividade ou restrições. Uma hospedagem estável pode exigir custos.</p></details>
+      <details><summary>O cadastro e o login já funcionam?</summary><p>Os formulários abaixo são demonstrações locais. Autenticação real exige backend, banco de dados, proteção de senhas e configuração segura.</p></details>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><div><strong> AHA HOSTING</strong><br><span>Game & Web Hosting</span></div><div>© <span id="year"></span> Aha Hosting. Todos os direitos reservados.</div><div>Feito para tirar ideias do papel.</div></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box"><button class="modal-close" id="closeModal" aria-label="Fechar">×</button><h3 id="modalTitle">Acessar Aha Hosting</h3><p id="modalText">Esta é uma demonstração da interface. O cadastro real será ativado após conectar o backend.</p>
+    <form id="demoForm"><input class="field" type="email" placeholder="Seu e-mail" required><input class="field" type="password" placeholder="Sua senha" minlength="6" required><button class="btn primary" type="submit" id="formSubmit">Continuar</button></form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  const modal=document.getElementById('modal'), toast=document.getElementById('toast');
+  let toastTimer;
+  function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
+  function openModal(type){const register=type==='register';document.getElementById('modalTitle').textContent=register?'Criar sua conta':'Entrar na Aha Hosting';document.getElementById('modalText').textContent='Demonstração visual: autenticação real ainda precisa ser conectada ao backend.';document.getElementById('formSubmit').textContent=register?'Criar conta':'Entrar';modal.classList.add('open')}
+  document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.modal)));
+  document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('open'));
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+  document.getElementById('demoForm').addEventListener('submit',e=>{e.preventDefault();modal.classList.remove('open');showToast('Demonstração: conecte o backend para ativar o cadastro e login.')});
+  document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>showToast(b.dataset.toast)));
+  document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('show'));
+  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('show')));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
